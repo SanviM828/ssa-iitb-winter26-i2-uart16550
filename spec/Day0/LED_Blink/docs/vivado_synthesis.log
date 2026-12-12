@@ -1,0 +1,240 @@
+
+*** Running vivado
+    with args -log led_blinker.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source led_blinker.tcl
+
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 11-dec-2027.
+#-----------------------------------------------------------
+# Vivado v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Fri Dec 11 11:43:01 2026
+# Process ID         : 14347
+# Current directory  : /home/sanvi_majare/semix-wss-2026/I2_UART/vivado/I2_Blink_Day0/I2_Blink_Day0.runs/synth_1
+# Command line       : vivado -log led_blinker.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source led_blinker.tcl
+# Log file           : /home/sanvi_majare/semix-wss-2026/I2_UART/vivado/I2_Blink_Day0/I2_Blink_Day0.runs/synth_1/led_blinker.vds
+# Journal file       : /home/sanvi_majare/semix-wss-2026/I2_UART/vivado/I2_Blink_Day0/I2_Blink_Day0.runs/synth_1/vivado.jou
+# Running On         : LAPTOP-EQUK02LG
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M
+# CPU Frequency      : 1996.184 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 12163 MB
+# Swap memory        : 3221 MB
+# Total Virtual      : 15384 MB
+# Available Virtual  : 12797 MB
+#-----------------------------------------------------------
+
+****** Vivado v2026.2 (64-bit)
+  **** SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+  **** IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+  **** SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+  **** Start of session at: Fri Dec 11 11:43:01 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source led_blinker.tcl -notrace
+Command: synth_design -top led_blinker -part xc7a200tfbg676-2
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7a200t'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7a200t'
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 14394
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2319.957 ; gain = 532.672 ; free physical = 5938 ; free virtual = 10947
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'led_blinker' [/home/sanvi_majare/semix-wss-2026/I2_UART/vivado/I2_Blink_Day0/I2_Blink_Day0.srcs/sources_1/imports/rtl/led_blinker.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'led_blinker' (0#1) [/home/sanvi_majare/semix-wss-2026/I2_UART/vivado/I2_Blink_Day0/I2_Blink_Day0.srcs/sources_1/imports/rtl/led_blinker.v:4]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:07 . Memory (MB): peak = 2406.895 ; gain = 619.609 ; free physical = 5828 ; free virtual = 10840
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2424.707 ; gain = 637.422 ; free physical = 5854 ; free virtual = 10865
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7a200tfbg676-2
+INFO: [Device 21-403] Loading part xc7a200tfbg676-2
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2424.707 ; gain = 637.422 ; free physical = 5852 ; free virtual = 10863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2432.715 ; gain = 645.430 ; free physical = 5819 ; free virtual = 10832
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 740 (col length:100)
+BRAMs: 730 (col length: RAMB18 100 RAMB36 50)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:09 ; elapsed = 00:00:13 . Memory (MB): peak = 2610.449 ; gain = 823.164 ; free physical = 5598 ; free virtual = 10654
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:09 ; elapsed = 00:00:13 . Memory (MB): peak = 2616.387 ; gain = 829.102 ; free physical = 5601 ; free virtual = 10657
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:09 ; elapsed = 00:00:13 . Memory (MB): peak = 2624.395 ; gain = 837.109 ; free physical = 5586 ; free virtual = 10642
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:12 ; elapsed = 00:00:16 . Memory (MB): peak = 2817.207 ; gain = 1029.922 ; free physical = 5426 ; free virtual = 10482
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:12 ; elapsed = 00:00:16 . Memory (MB): peak = 2817.207 ; gain = 1029.922 ; free physical = 5426 ; free virtual = 10482
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:12 ; elapsed = 00:00:16 . Memory (MB): peak = 2817.207 ; gain = 1029.922 ; free physical = 5426 ; free virtual = 10482
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:12 ; elapsed = 00:00:16 . Memory (MB): peak = 2817.207 ; gain = 1029.922 ; free physical = 5426 ; free virtual = 10482
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:12 ; elapsed = 00:00:16 . Memory (MB): peak = 2817.207 ; gain = 1029.922 ; free physical = 5426 ; free virtual = 10482
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:12 ; elapsed = 00:00:16 . Memory (MB): peak = 2817.207 ; gain = 1029.922 ; free physical = 5426 ; free virtual = 10482
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |BUFG   |     1|
+|2     |CARRY4 |     7|
+|3     |LUT1   |     1|
+|4     |LUT2   |     1|
+|5     |LUT3   |     1|
+|6     |LUT5   |     1|
+|7     |LUT6   |     4|
+|8     |FDRE   |    26|
+|9     |IBUF   |     2|
+|10    |OBUF   |     1|
++------+-------+------+
+
+Report Instance Areas: 
++------+---------+-------+------+
+|      |Instance |Module |Cells |
++------+---------+-------+------+
+|1     |top      |       |    45|
++------+---------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:12 ; elapsed = 00:00:16 . Memory (MB): peak = 2817.207 ; gain = 1029.922 ; free physical = 5426 ; free virtual = 10482
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:12 ; elapsed = 00:00:16 . Memory (MB): peak = 2817.207 ; gain = 1029.922 ; free physical = 5426 ; free virtual = 10482
+Synthesis Optimization Complete : Time (s): cpu = 00:00:12 ; elapsed = 00:00:16 . Memory (MB): peak = 2820.176 ; gain = 1029.922 ; free physical = 5426 ; free virtual = 10482
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2834.051 ; gain = 13.875 ; free physical = 5566 ; free virtual = 10634 . Actual Allocated Memory (MB) = 1396.62 ; Actual Memory Gain (MB) = 0.76 .
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2843.957 ; gain = 9.906 ; free physical = 5550 ; free virtual = 10618 . Actual Allocated Memory (MB) = 1405.30 ; Actual Memory Gain (MB) = 8.38 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2843.957 ; gain = 0.000 ; free physical = 5550 ; free virtual = 10618 . Actual Allocated Memory (MB) = 1405.30 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.05 . Memory (MB): peak = 2843.957 ; gain = 9.906 ; free physical = 5550 ; free virtual = 10618 . Actual Allocated Memory (MB) = 1405.30 ; Actual Memory Gain (MB) = 8.38 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2843.957 ; gain = 0.000 ; free physical = 5550 ; free virtual = 10618 . Actual Allocated Memory (MB) = 1405.30 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2843.957 ; gain = 0.000 ; free physical = 5550 ; free virtual = 10618 . Actual Allocated Memory (MB) = 1405.30 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Constraints 18-14654] Skipping HD inserted LUT1 Buffers
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2891.980 ; gain = 48.023 ; free physical = 5542 ; free virtual = 10610
+INFO: [Netlist 29-17] Analyzing 7 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2891.980 ; gain = 0.000 ; free physical = 5542 ; free virtual = 10610 . Actual Allocated Memory (MB) = 1406.33 ; Actual Memory Gain (MB) = -0.42 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2891.980 ; gain = 0.000 ; free physical = 5542 ; free virtual = 10610 . Actual Allocated Memory (MB) = 1406.33 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2891.980 ; gain = 0.000 ; free physical = 5542 ; free virtual = 10610 . Actual Allocated Memory (MB) = 1406.76 ; Actual Memory Gain (MB) = 0.02 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:00.15 . Memory (MB): peak = 2891.980 ; gain = 71.805 ; free physical = 5542 ; free virtual = 10610 . Actual Allocated Memory (MB) = 1406.76 ; Actual Memory Gain (MB) = 10.91 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2891.980 ; gain = 0.000 ; free physical = 5542 ; free virtual = 10610 . Actual Allocated Memory (MB) = 1406.76 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2908.824 ; gain = 16.844 ; free physical = 5533 ; free virtual = 10602 . Actual Allocated Memory (MB) = 1426.02 ; Actual Memory Gain (MB) = 19.26 .
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2908.824 ; gain = 0.000 ; free physical = 5534 ; free virtual = 10603 . Actual Allocated Memory (MB) = 1426.02 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00.37 ; elapsed = 00:00:00.45 . Memory (MB): peak = 2980.270 ; gain = 71.445 ; free physical = 5417 ; free virtual = 10511 . Actual Allocated Memory (MB) = 1517.12 ; Actual Memory Gain (MB) = 91.10 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2980.270 ; gain = 0.000 ; free physical = 5417 ; free virtual = 10511 . Actual Allocated Memory (MB) = 1517.12 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2981.270 ; gain = 1.000 ; free physical = 5417 ; free virtual = 10511 . Actual Allocated Memory (MB) = 1517.17 ; Actual Memory Gain (MB) = 0.05 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2981.270 ; gain = 0.000 ; free physical = 5417 ; free virtual = 10511 . Actual Allocated Memory (MB) = 1517.18 ; Actual Memory Gain (MB) = 0.01 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2981.270 ; gain = 0.000 ; free physical = 5417 ; free virtual = 10511 . Actual Allocated Memory (MB) = 1517.18 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2981.270 ; gain = 0.000 ; free physical = 5417 ; free virtual = 10511 . Actual Allocated Memory (MB) = 1517.18 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2981.270 ; gain = 0.000 ; free physical = 5417 ; free virtual = 10511 . Actual Allocated Memory (MB) = 1517.18 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2981.270 ; gain = 0.000 ; free physical = 5417 ; free virtual = 10511 . Actual Allocated Memory (MB) = 1517.18 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2981.270 ; gain = 0.000 ; free physical = 5417 ; free virtual = 10511 . Actual Allocated Memory (MB) = 1517.18 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3005.082 ; gain = 23.812 ; free physical = 5416 ; free virtual = 10510 . Actual Allocated Memory (MB) = 1517.78 ; Actual Memory Gain (MB) = 0.60 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:00.41 ; elapsed = 00:00:00.5 . Memory (MB): peak = 3005.082 ; gain = 96.258 ; free physical = 5416 ; free virtual = 10510 . Actual Allocated Memory (MB) = 1517.78 ; Actual Memory Gain (MB) = 91.76 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3005.082 ; gain = 0.000 ; free physical = 5416 ; free virtual = 10510 . Actual Allocated Memory (MB) = 1517.86 ; Actual Memory Gain (MB) = 0.04 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3005.082 ; gain = 0.000 ; free physical = 5416 ; free virtual = 10510
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 42f578d1
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+40 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:17 ; elapsed = 00:00:20 . Memory (MB): peak = 3005.117 ; gain = 1221.801 ; free physical = 5416 ; free virtual = 10511
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2069.140; main = 2069.140; forked = 300.854
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3567.109; main = 3005.082; forked = 1119.551
+INFO: [Vivado 12-29895] Writing design checkpoint to DCP format
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3029.094 ; gain = 0.000 ; free physical = 5416 ; free virtual = 10511
+INFO: [Common 17-1381] The checkpoint '/home/sanvi_majare/semix-wss-2026/I2_UART/vivado/I2_Blink_Day0/I2_Blink_Day0.runs/synth_1/led_blinker.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file led_blinker_utilization_synth.rpt -pb led_blinker_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Fri Dec 11 11:43:27 2026...

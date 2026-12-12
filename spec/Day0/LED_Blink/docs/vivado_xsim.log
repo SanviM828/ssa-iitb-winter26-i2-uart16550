@@ -1,0 +1,8 @@
+Time resolution is 1 ps
+PASS: LED turned ON at expected cycle
+PASS: LED turned OFF at expected cycle
+PASS: LED toggling verified
+================================
+ALL LED BLINKER TESTS PASSED
+================================
+$finish called at time : 140 ns : File "/home/sanvi_majare/semix-wss-2026/I2_UART/vivado/I2_Blink_Day0/I2_Blink_Day0.srcs/sim_1/imports/tb/tb_led_blinker.v" Line 71

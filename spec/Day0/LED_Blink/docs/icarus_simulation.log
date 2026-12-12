@@ -1,0 +1,8 @@
+VCD info: dumpfile led_blinker.vcd opened for output.
+PASS: LED turned ON at expected cycle
+PASS: LED turned OFF at expected cycle
+PASS: LED toggling verified
+================================
+ALL LED BLINKER TESTS PASSED
+================================
+tb/tb_led_blinker.v:71: $finish called at 140000 (1ps)

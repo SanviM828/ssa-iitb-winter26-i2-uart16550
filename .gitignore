@@ -1,0 +1,23 @@
+# Vivado generated cache and temporary files
+.Xil/
+*.jou
+*.str
+*.backup.jou
+*.backup.log
+
+# Vivado project generated directories
+**/*.cache/
+**/*.gen/
+**/*.hw/
+**/*.ip_user_files/
+**/*.runs/
+**/*.sim/
+
+# Vivado temporary files
+*.wdb
+*.vdi
+*.dmp
+
+# Compiled simulation executables
+**/sim/led_blinker_sim
+*.vvp

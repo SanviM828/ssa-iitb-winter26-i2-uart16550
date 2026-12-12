@@ -120,6 +120,11 @@ Refer to the individual scripts for their configuration and validation details.
 
 - Texas Instruments, [PC16550D Universal Asynchronous Receiver/Transmitter](https://www.ti.com/lit/ds/symlink/pc16550d.pdf), Datasheet SNLS378C.
 
-## License
+## Licence
 
-See [LICENSE](LICENSE) for details.
+Code, RTL, scripts and testbenches: Apache License 2.0 (SPDX identifier in every source file). Report, specification and figures: Creative Commons Attribution 4.0 (CC BY 4.0).
+
+- **Documentation and original figures:** Licensed under the
+  [Creative Commons Attribution 4.0 International (CC BY 4.0)](
+  https://creativecommons.org/licenses/by/4.0/
+  ) licence.

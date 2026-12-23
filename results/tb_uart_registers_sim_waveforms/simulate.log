@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+TB_RESULT: PASS tb_uart_registers
+$finish called at time : 6116 ns : File "/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.srcs/sim_1/imports/tb/tb_uart_registers.v" Line 354

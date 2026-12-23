@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_uart16550_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_uart16550" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000 ns"></ZoomStartTime>
+      <ZoomEndTime time="1,365.324 ns"></ZoomEndTime>
+      <Cursor1Time time="1,000.000 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="155"></NameColumnWidth>
+      <ValueColumnWidth column_width="131"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="17" />
+   <wvobject type="logic" fp_name="/tb_uart16550/clk">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart16550/rst">
+      <obj_property name="ElementShortName">rst</obj_property>
+      <obj_property name="ObjectShortName">rst</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart16550/addr">
+      <obj_property name="ElementShortName">addr[2:0]</obj_property>
+      <obj_property name="ObjectShortName">addr[2:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart16550/wdata">
+      <obj_property name="ElementShortName">wdata[7:0]</obj_property>
+      <obj_property name="ObjectShortName">wdata[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart16550/wr">
+      <obj_property name="ElementShortName">wr</obj_property>
+      <obj_property name="ObjectShortName">wr</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart16550/rd">
+      <obj_property name="ElementShortName">rd</obj_property>
+      <obj_property name="ObjectShortName">rd</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart16550/rxd">
+      <obj_property name="ElementShortName">rxd</obj_property>
+      <obj_property name="ObjectShortName">rxd</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart16550/rdata">
+      <obj_property name="ElementShortName">rdata[7:0]</obj_property>
+      <obj_property name="ObjectShortName">rdata[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart16550/irq">
+      <obj_property name="ElementShortName">irq</obj_property>
+      <obj_property name="ObjectShortName">irq</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart16550/txd">
+      <obj_property name="ElementShortName">txd</obj_property>
+      <obj_property name="ObjectShortName">txd</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart16550/i">
+      <obj_property name="ElementShortName">i[31:0]</obj_property>
+      <obj_property name="ObjectShortName">i[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart16550/sent_idx">
+      <obj_property name="ElementShortName">sent_idx[31:0]</obj_property>
+      <obj_property name="ObjectShortName">sent_idx[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart16550/recv_idx">
+      <obj_property name="ElementShortName">recv_idx[31:0]</obj_property>
+      <obj_property name="ObjectShortName">recv_idx[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart16550/value">
+      <obj_property name="ElementShortName">value[7:0]</obj_property>
+      <obj_property name="ObjectShortName">value[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart16550/lsr_value">
+      <obj_property name="ElementShortName">lsr_value[7:0]</obj_property>
+      <obj_property name="ObjectShortName">lsr_value[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart16550/DIV">
+      <obj_property name="ElementShortName">DIV[31:0]</obj_property>
+      <obj_property name="ObjectShortName">DIV[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart16550/BIT_CYCLES">
+      <obj_property name="ElementShortName">BIT_CYCLES[31:0]</obj_property>
+      <obj_property name="ObjectShortName">BIT_CYCLES[31:0]</obj_property>
+   </wvobject>
+</wave_config>

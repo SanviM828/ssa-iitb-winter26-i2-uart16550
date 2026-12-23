@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_uart_tx_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_uart_tx" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="204.406001 us"></ZoomEndTime>
+      <Cursor1Time time="204.406000 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="93"></NameColumnWidth>
+      <ValueColumnWidth column_width="67"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="32" />
+   <wvobject type="logic" fp_name="/tb_uart_tx/clk">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_tx/rst">
+      <obj_property name="ElementShortName">rst</obj_property>
+      <obj_property name="ObjectShortName">rst</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_tx/pen">
+      <obj_property name="ElementShortName">pen</obj_property>
+      <obj_property name="ObjectShortName">pen</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_tx/eps">
+      <obj_property name="ElementShortName">eps</obj_property>
+      <obj_property name="ObjectShortName">eps</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_tx/tick16">
+      <obj_property name="ElementShortName">tick16</obj_property>
+      <obj_property name="ObjectShortName">tick16</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_tx/tx_pop">
+      <obj_property name="ElementShortName">tx_pop</obj_property>
+      <obj_property name="ObjectShortName">tx_pop</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_tx/txd">
+      <obj_property name="ElementShortName">txd</obj_property>
+      <obj_property name="ObjectShortName">txd</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_tx/busy">
+      <obj_property name="ElementShortName">busy</obj_property>
+      <obj_property name="ObjectShortName">busy</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/cyc">
+      <obj_property name="ElementShortName">cyc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">cyc[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/q">
+      <obj_property name="ElementShortName">q[0:63][7:0]</obj_property>
+      <obj_property name="ObjectShortName">q[0:63][7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/qh">
+      <obj_property name="ElementShortName">qh[31:0]</obj_property>
+      <obj_property name="ObjectShortName">qh[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/qt">
+      <obj_property name="ElementShortName">qt[31:0]</obj_property>
+      <obj_property name="ObjectShortName">qt[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/pops">
+      <obj_property name="ElementShortName">pops[31:0]</obj_property>
+      <obj_property name="ObjectShortName">pops[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_tx/tx_valid">
+      <obj_property name="ElementShortName">tx_valid</obj_property>
+      <obj_property name="ObjectShortName">tx_valid</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/tx_data">
+      <obj_property name="ElementShortName">tx_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">tx_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/tlog">
+      <obj_property name="ElementShortName">tlog[0:255][31:0]</obj_property>
+      <obj_property name="ObjectShortName">tlog[0:255][31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/tn">
+      <obj_property name="ElementShortName">tn[31:0]</obj_property>
+      <obj_property name="ObjectShortName">tn[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/vec">
+      <obj_property name="ElementShortName">vec[0:7][7:0]</obj_property>
+      <obj_property name="ObjectShortName">vec[0:7][7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/DIV">
+      <obj_property name="ElementShortName">DIV[31:0]</obj_property>
+      <obj_property name="ObjectShortName">DIV[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/BIT">
+      <obj_property name="ElementShortName">BIT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">BIT[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/gd">
+      <obj_property name="ElementShortName">gd[7:0]</obj_property>
+      <obj_property name="ObjectShortName">gd[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_tx/gp">
+      <obj_property name="ElementShortName">gp</obj_property>
+      <obj_property name="ObjectShortName">gp</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_tx/gs">
+      <obj_property name="ElementShortName">gs</obj_property>
+      <obj_property name="ObjectShortName">gs</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/start_cyc">
+      <obj_property name="ElementShortName">start_cyc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">start_cyc[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/t0">
+      <obj_property name="ElementShortName">t0[31:0]</obj_property>
+      <obj_property name="ObjectShortName">t0[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/kk">
+      <obj_property name="ElementShortName">kk[31:0]</obj_property>
+      <obj_property name="ObjectShortName">kk[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/cap">
+      <obj_property name="ElementShortName">cap[7:0]</obj_property>
+      <obj_property name="ObjectShortName">cap[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_tx/cap_p">
+      <obj_property name="ElementShortName">cap_p</obj_property>
+      <obj_property name="ObjectShortName">cap_p</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_tx/cap_stop">
+      <obj_property name="ElementShortName">cap_stop</obj_property>
+      <obj_property name="ObjectShortName">cap_stop</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/i">
+      <obj_property name="ElementShortName">i[31:0]</obj_property>
+      <obj_property name="ObjectShortName">i[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/sc1">
+      <obj_property name="ElementShortName">sc1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">sc1[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_tx/sc2">
+      <obj_property name="ElementShortName">sc2[31:0]</obj_property>
+      <obj_property name="ObjectShortName">sc2[31:0]</obj_property>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,3 @@
+Time resolution is 1 ps
+TB_RESULT: PASS tb_baud_generator
+$finish called at time : 42846 ns : File "/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.srcs/sim_1/imports/tb/tb_baud_generator.v" Line 115

@@ -1,0 +1,319 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 20-dec-2027.
+#-----------------------------------------------------------
+# Vivado v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 07:29:37 UTC 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Wed Dec 23 04:09:13 2026
+# Process ID         : 9423
+# Current directory  : /home/sanvi_majare
+# Command line       : vivado
+# Log file           : /home/sanvi_majare/vivado.log
+# Journal file       : /home/sanvi_majare/vivado.jou
+# Running On         : LAPTOP-EQUK02LG
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : AMD Ryzen AI 7 350 w/ Radeon 860M
+# CPU Frequency      : 1996.202 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 12163 MB
+# Swap memory        : 3221 MB
+# Total Virtual      : 15384 MB
+# Available Virtual  : 14758 MB
+#-----------------------------------------------------------
+start_gui
+open_project /home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.xpr
+INFO: [filemgmt 56-3] Default IP Output Path : Could not find the directory '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.gen/sources_1'.
+CRITICAL WARNING: [Project 1-19] Could not find the file '/home/sanvi_majare/semix-wss-2026/I2_UART/results/sim_waveforms/tb_baud_generator_behav.wcfg'.
+Scanning sources...
+Finished scanning sources
+WARNING: [Project 1-5713] Board part '' set for the project  is not found. BoardPart property will be unset. Please select board from latest repo build 
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/home/sanvi_majare/tools/Xilinx/2026.2/data/ip'.
+update_compile_order -fileset sources_1
+launch_simulation
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Project 1-5737] Running on host LAPTOP-EQUK02LG (64) - Ubuntu 24.04.5 LTS
+INFO: [Vivado 12-28535] Process started - Wed Dec 23 04:10:33 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_uart_rx'
+INFO: [Vivado 12-5682] Launching behavioral simulation in '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from '/home/sanvi_majare/tools/Xilinx/2026.2/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_uart_rx' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.sim/sim_1/behav/xsim'
+xvlog --incr --relax -L uvm -prj tb_uart_rx_vlog.prj
+Waiting for jobs to finish...
+No pending jobs, compilation finished.
+INFO: [USF-XSim-69] 'compile' step finished in '2' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.sim/sim_1/behav/xsim'
+xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_uart_rx_behav xil_defaultlib.tb_uart_rx xil_defaultlib.glbl -log elaborate.log
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/sanvi_majare/tools/Xilinx/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_uart_rx_behav xil_defaultlib.tb_uart_rx xil_defaultlib.glbl -log elaborate.log 
+INFO: [XSIM 43-3493] Using 8 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+INFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel
+INFO: [USF-XSim-69] 'elaborate' step finished in '1' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+WARNING: [USF-XSim-17] WCFG file does not exist:/home/sanvi_majare/semix-wss-2026/I2_UART/results/sim_waveforms/tb_baud_generator_behav.wcfg
+WARNING: [USF-XSim-17] WCFG file does not exist:/home/sanvi_majare/semix-wss-2026/I2_UART/results/sim_waveforms/tb_baud_generator_behav.wcfg
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_uart_rx_behav -key {Behavioral:sim_1:Functional:tb_uart_rx} -tclbatch {tb_uart_rx.tcl} -view {/home/sanvi_majare/semix-wss-2026/I2_UART/results/tb_uart_tx_sim_waveforms/tb_uart_tx_behav.wcfg} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+open_wave_config /home/sanvi_majare/semix-wss-2026/I2_UART/results/tb_uart_tx_sim_waveforms/tb_uart_tx_behav.wcfg
+WARNING: Simulation object /tb_uart_tx/clk was not found in the design.
+WARNING: Simulation object /tb_uart_tx/rst was not found in the design.
+WARNING: Simulation object /tb_uart_tx/pen was not found in the design.
+WARNING: Simulation object /tb_uart_tx/eps was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tick16 was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tx_pop was not found in the design.
+WARNING: Simulation object /tb_uart_tx/txd was not found in the design.
+WARNING: Simulation object /tb_uart_tx/busy was not found in the design.
+WARNING: Simulation object /tb_uart_tx/cyc was not found in the design.
+WARNING: Simulation object /tb_uart_tx/q was not found in the design.
+WARNING: Simulation object /tb_uart_tx/qh was not found in the design.
+WARNING: Simulation object /tb_uart_tx/qt was not found in the design.
+WARNING: Simulation object /tb_uart_tx/pops was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tx_valid was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tx_data was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tlog was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tn was not found in the design.
+WARNING: Simulation object /tb_uart_tx/vec was not found in the design.
+WARNING: Simulation object /tb_uart_tx/DIV was not found in the design.
+WARNING: Simulation object /tb_uart_tx/BIT was not found in the design.
+WARNING: Simulation object /tb_uart_tx/gd was not found in the design.
+WARNING: Simulation object /tb_uart_tx/gp was not found in the design.
+WARNING: Simulation object /tb_uart_tx/gs was not found in the design.
+WARNING: Simulation object /tb_uart_tx/start_cyc was not found in the design.
+WARNING: Simulation object /tb_uart_tx/t0 was not found in the design.
+WARNING: Simulation object /tb_uart_tx/kk was not found in the design.
+WARNING: Simulation object /tb_uart_tx/cap was not found in the design.
+WARNING: Simulation object /tb_uart_tx/cap_p was not found in the design.
+WARNING: Simulation object /tb_uart_tx/cap_stop was not found in the design.
+WARNING: Simulation object /tb_uart_tx/i was not found in the design.
+WARNING: Simulation object /tb_uart_tx/sc1 was not found in the design.
+WARNING: Simulation object /tb_uart_tx/sc2 was not found in the design.
+source tb_uart_rx.tcl
+# set curr_wave [current_wave_config]
+# if { [string length $curr_wave] == 0 } {
+#   if { [llength [get_objects]] > 0} {
+#     add_wave /
+#     set_property needs_save false [current_wave_config]
+#   } else {
+#      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+#   }
+# }
+# run 1000ns
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_uart_rx_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1000ns
+launch_simulation: Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 9962.773 ; gain = 59.172 ; free physical = 8441 ; free virtual = 13082
+create_wave_config
+close_sim
+INFO: Simulation Memory Usage: 355272 KB (Peak: 420808 KB)
+INFO: Simulation CPU Usage: 1020 ms
+INFO: [Simtcl 6-16] Simulation closed
+launch_simulation
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Project 1-5737] Running on host LAPTOP-EQUK02LG (64) - Ubuntu 24.04.5 LTS
+INFO: [Vivado 12-28535] Process started - Wed Dec 23 04:16:00 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_uart_rx'
+INFO: [Vivado 12-5682] Launching behavioral simulation in '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from '/home/sanvi_majare/tools/Xilinx/2026.2/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_uart_rx' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.sim/sim_1/behav/xsim'
+xvlog --incr --relax -L uvm -prj tb_uart_rx_vlog.prj
+Waiting for jobs to finish...
+No pending jobs, compilation finished.
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.sim/sim_1/behav/xsim'
+xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_uart_rx_behav xil_defaultlib.tb_uart_rx xil_defaultlib.glbl -log elaborate.log
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/sanvi_majare/tools/Xilinx/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_uart_rx_behav xil_defaultlib.tb_uart_rx xil_defaultlib.glbl -log elaborate.log 
+INFO: [XSIM 43-3493] Using 8 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+INFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel
+INFO: [USF-XSim-69] 'elaborate' step finished in '1' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+WARNING: [USF-XSim-17] WCFG file does not exist:/home/sanvi_majare/semix-wss-2026/I2_UART/results/sim_waveforms/tb_baud_generator_behav.wcfg
+WARNING: [USF-XSim-17] WCFG file does not exist:/home/sanvi_majare/semix-wss-2026/I2_UART/results/sim_waveforms/tb_baud_generator_behav.wcfg
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_uart_rx_behav -key {Behavioral:sim_1:Functional:tb_uart_rx} -tclbatch {tb_uart_rx.tcl} -view {/home/sanvi_majare/semix-wss-2026/I2_UART/results/tb_uart_tx_sim_waveforms/tb_uart_tx_behav.wcfg} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+open_wave_config /home/sanvi_majare/semix-wss-2026/I2_UART/results/tb_uart_tx_sim_waveforms/tb_uart_tx_behav.wcfg
+WARNING: Simulation object /tb_uart_tx/clk was not found in the design.
+WARNING: Simulation object /tb_uart_tx/rst was not found in the design.
+WARNING: Simulation object /tb_uart_tx/pen was not found in the design.
+WARNING: Simulation object /tb_uart_tx/eps was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tick16 was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tx_pop was not found in the design.
+WARNING: Simulation object /tb_uart_tx/txd was not found in the design.
+WARNING: Simulation object /tb_uart_tx/busy was not found in the design.
+WARNING: Simulation object /tb_uart_tx/cyc was not found in the design.
+WARNING: Simulation object /tb_uart_tx/q was not found in the design.
+WARNING: Simulation object /tb_uart_tx/qh was not found in the design.
+WARNING: Simulation object /tb_uart_tx/qt was not found in the design.
+WARNING: Simulation object /tb_uart_tx/pops was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tx_valid was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tx_data was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tlog was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tn was not found in the design.
+WARNING: Simulation object /tb_uart_tx/vec was not found in the design.
+WARNING: Simulation object /tb_uart_tx/DIV was not found in the design.
+WARNING: Simulation object /tb_uart_tx/BIT was not found in the design.
+WARNING: Simulation object /tb_uart_tx/gd was not found in the design.
+WARNING: Simulation object /tb_uart_tx/gp was not found in the design.
+WARNING: Simulation object /tb_uart_tx/gs was not found in the design.
+WARNING: Simulation object /tb_uart_tx/start_cyc was not found in the design.
+WARNING: Simulation object /tb_uart_tx/t0 was not found in the design.
+WARNING: Simulation object /tb_uart_tx/kk was not found in the design.
+WARNING: Simulation object /tb_uart_tx/cap was not found in the design.
+WARNING: Simulation object /tb_uart_tx/cap_p was not found in the design.
+WARNING: Simulation object /tb_uart_tx/cap_stop was not found in the design.
+WARNING: Simulation object /tb_uart_tx/i was not found in the design.
+WARNING: Simulation object /tb_uart_tx/sc1 was not found in the design.
+WARNING: Simulation object /tb_uart_tx/sc2 was not found in the design.
+source tb_uart_rx.tcl
+# set curr_wave [current_wave_config]
+# if { [string length $curr_wave] == 0 } {
+#   if { [llength [get_objects]] > 0} {
+#     add_wave /
+#     set_property needs_save false [current_wave_config]
+#   } else {
+#      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+#   }
+# }
+# run 1000ns
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_uart_rx_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1000ns
+launch_simulation: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 10089.016 ; gain = 8.000 ; free physical = 8247 ; free virtual = 12890
+create_wave_config
+save_wave_config {/home/sanvi_majare/semix-wss-2026/I2_UART/results/tb_uart_rx_sim_waveforms/tb_uart_rx_behav.wcfg}
+add_files -fileset sim_1 -norecurse /home/sanvi_majare/semix-wss-2026/I2_UART/results/tb_uart_rx_sim_waveforms/tb_uart_rx_behav.wcfg
+set_property xsim.view {/home/sanvi_majare/semix-wss-2026/I2_UART/results/sim_waveforms/tb_baud_generator_behav.wcfg /home/sanvi_majare/semix-wss-2026/I2_UART/results/tb_uart_tx_sim_waveforms/tb_uart_tx_behav.wcfg /home/sanvi_majare/semix-wss-2026/I2_UART/results/tb_uart_rx_sim_waveforms/tb_uart_rx_behav.wcfg} [get_filesets sim_1]
+close_sim
+INFO: Simulation Memory Usage: 289736 KB (Peak: 347268 KB)
+INFO: Simulation CPU Usage: 1110 ms
+INFO: [Simtcl 6-16] Simulation closed
+launch_simulation
+Command: launch_simulation  -mode behavioral
+INFO: [Vivado 12-25911] Executing simulation for 'XSim' simulator
+INFO: [Project 1-5737] Running on host LAPTOP-EQUK02LG (64) - Ubuntu 24.04.5 LTS
+INFO: [Vivado 12-28535] Process started - Wed Dec 23 04:17:27 2026
+
+INFO: [Vivado 12-12493] Simulation top is 'tb_uart_rx'
+INFO: [Vivado 12-5682] Launching behavioral simulation in '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.sim/sim_1/behav/xsim'
+INFO: [SIM-utils-51] Simulation object is 'sim_1'
+INFO: [SIM-utils-72] Using boost library from '/home/sanvi_majare/tools/Xilinx/2026.2/tps/boost_1_72_0'
+INFO: [SIM-utils-54] Inspecting design source files for 'tb_uart_rx' in fileset 'sim_1'...
+INFO: [USF-XSim-97] Finding global include files...
+INFO: [USF-XSim-98] Fetching design files from 'sim_1'...
+INFO: [USF-XSim-2] XSim::Compile design
+INFO: [USF-XSim-61] Executing 'COMPILE and ANALYZE' step in '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.sim/sim_1/behav/xsim'
+xvlog --incr --relax -L uvm -prj tb_uart_rx_vlog.prj
+Waiting for jobs to finish...
+No pending jobs, compilation finished.
+INFO: [USF-XSim-69] 'compile' step finished in '1' seconds
+INFO: [USF-XSim-3] XSim::Elaborate design
+INFO: [USF-XSim-61] Executing 'ELABORATE' step in '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.sim/sim_1/behav/xsim'
+xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_uart_rx_behav xil_defaultlib.tb_uart_rx xil_defaultlib.glbl -log elaborate.log
+Vivado Simulator v2026.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /home/sanvi_majare/tools/Xilinx/2026.2/Vivado/bin/unwrapped/lnx64.o/xelab --incr --debug typical --relax --mt 8 -L xil_defaultlib -L uvm -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_uart_rx_behav xil_defaultlib.tb_uart_rx xil_defaultlib.glbl -log elaborate.log 
+INFO: [XSIM 43-3493] Using 8 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+INFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel
+INFO: [USF-XSim-69] 'elaborate' step finished in '2' seconds
+INFO: [USF-XSim-4] XSim::Simulate design
+WARNING: [USF-XSim-17] WCFG file does not exist:/home/sanvi_majare/semix-wss-2026/I2_UART/results/sim_waveforms/tb_baud_generator_behav.wcfg
+WARNING: [USF-XSim-17] WCFG file does not exist:/home/sanvi_majare/semix-wss-2026/I2_UART/results/sim_waveforms/tb_baud_generator_behav.wcfg
+INFO: [USF-XSim-61] Executing 'SIMULATE' step in '/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.sim/sim_1/behav/xsim'
+INFO: [USF-XSim-98] *** Running xsim
+   with args "tb_uart_rx_behav -key {Behavioral:sim_1:Functional:tb_uart_rx} -tclbatch {tb_uart_rx.tcl} -view {/home/sanvi_majare/semix-wss-2026/I2_UART/results/tb_uart_tx_sim_waveforms/tb_uart_tx_behav.wcfg} -view {/home/sanvi_majare/semix-wss-2026/I2_UART/results/tb_uart_rx_sim_waveforms/tb_uart_rx_behav.wcfg} -log {simulate.log}"
+INFO: [USF-XSim-8] Loading simulator feature
+Time resolution is 1 ps
+open_wave_config /home/sanvi_majare/semix-wss-2026/I2_UART/results/tb_uart_tx_sim_waveforms/tb_uart_tx_behav.wcfg
+WARNING: Simulation object /tb_uart_tx/clk was not found in the design.
+WARNING: Simulation object /tb_uart_tx/rst was not found in the design.
+WARNING: Simulation object /tb_uart_tx/pen was not found in the design.
+WARNING: Simulation object /tb_uart_tx/eps was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tick16 was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tx_pop was not found in the design.
+WARNING: Simulation object /tb_uart_tx/txd was not found in the design.
+WARNING: Simulation object /tb_uart_tx/busy was not found in the design.
+WARNING: Simulation object /tb_uart_tx/cyc was not found in the design.
+WARNING: Simulation object /tb_uart_tx/q was not found in the design.
+WARNING: Simulation object /tb_uart_tx/qh was not found in the design.
+WARNING: Simulation object /tb_uart_tx/qt was not found in the design.
+WARNING: Simulation object /tb_uart_tx/pops was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tx_valid was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tx_data was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tlog was not found in the design.
+WARNING: Simulation object /tb_uart_tx/tn was not found in the design.
+WARNING: Simulation object /tb_uart_tx/vec was not found in the design.
+WARNING: Simulation object /tb_uart_tx/DIV was not found in the design.
+WARNING: Simulation object /tb_uart_tx/BIT was not found in the design.
+WARNING: Simulation object /tb_uart_tx/gd was not found in the design.
+WARNING: Simulation object /tb_uart_tx/gp was not found in the design.
+WARNING: Simulation object /tb_uart_tx/gs was not found in the design.
+WARNING: Simulation object /tb_uart_tx/start_cyc was not found in the design.
+WARNING: Simulation object /tb_uart_tx/t0 was not found in the design.
+WARNING: Simulation object /tb_uart_tx/kk was not found in the design.
+WARNING: Simulation object /tb_uart_tx/cap was not found in the design.
+WARNING: Simulation object /tb_uart_tx/cap_p was not found in the design.
+WARNING: Simulation object /tb_uart_tx/cap_stop was not found in the design.
+WARNING: Simulation object /tb_uart_tx/i was not found in the design.
+WARNING: Simulation object /tb_uart_tx/sc1 was not found in the design.
+WARNING: Simulation object /tb_uart_tx/sc2 was not found in the design.
+open_wave_config /home/sanvi_majare/semix-wss-2026/I2_UART/results/tb_uart_rx_sim_waveforms/tb_uart_rx_behav.wcfg
+source tb_uart_rx.tcl
+# set curr_wave [current_wave_config]
+# if { [string length $curr_wave] == 0 } {
+#   if { [llength [get_objects]] > 0} {
+#     add_wave /
+#     set_property needs_save false [current_wave_config]
+#   } else {
+#      send_msg_id Add_Wave-1 WARNING "No top level signals found. Simulator will start without a wave window. If you want to open a wave window go to 'File->New Waveform Configuration' or type 'create_wave_config' in the TCL console."
+#   }
+# }
+# run 1000ns
+INFO: [USF-XSim-96] XSim completed. Design snapshot 'tb_uart_rx_behav' loaded.
+INFO: [USF-XSim-97] XSim simulation ran for 1000ns
+launch_simulation: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 10093.020 ; gain = 4.004 ; free physical = 8297 ; free virtual = 12952
+run all
+TB_RESULT: PASS tb_uart_rx
+$finish called at time : 513316 ns : File "/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.srcs/sim_1/imports/tb/tb_uart_rx.v" Line 200

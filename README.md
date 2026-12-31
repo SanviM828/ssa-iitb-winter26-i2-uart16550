@@ -138,10 +138,6 @@ The detailed specification is [`spec/uart16550_week1_spec.md`](spec/uart16550_we
 
 Primary technical reference: Texas Instruments, [PC16550D Universal Asynchronous Receiver/Transmitter](https://www.ti.com/lit/ds/symlink/pc16550d.pdf), datasheet SNLS378C.
 
-## Open proposals (not ratified)
-
-The detailed specification records proposals P1–P8 concerning board availability/fallback, report length, 16450 mode, MSR scope, implementation-defined choices, FPGA device, T16 divisor and hardware baud rates. These remain proposals pending written mentor clarification. Until then, continue to follow the handbook and project description. The proposals must not be described as mentor-approved decisions.
-
 ## AI-use statement
 
 AI tools (including Claude and ChatGPT) were used for assistance with drafting and reviewing documentation and for technical discussion and debugging support. The project author reviewed the design and verification evidence and remains responsible for the submitted work and its correctness. AI-generated suggestions were not treated as authoritative requirements; the project documents and PC16550D datasheet remain the technical references.

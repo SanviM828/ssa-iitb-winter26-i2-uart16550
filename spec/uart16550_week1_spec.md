@@ -1,35 +1,65 @@
 # I-2: 16550-Compatible UART with FIFOs on an AMD FPGA
-
-**Specification v1.0.** Register map, register bus, baud-rate generation and compatibility statement. Written before RTL development.
+**Specification v1.0 (Week 1), with implementation and verification status addendum.**
 
 | Item | Value |
 |---|---|
-| Supporting files | Seven waveform diagrams in `spec/waveforms/*.png` (Section 4.5), `scripts/baud_table.py` (Section 5, Appendix A), `scripts/validate_waveforms.py` (Appendix B) |
-| AI assistance | Drafted with AI assistance (Claude) and checked against the PC16550D datasheet. The author is responsible for every statement. Full disclosure: repository README. |
+| Programme | SSA IIT Bombay Chapter, Winter Semiconductor School 2026 (with Silicon Setu) |
+| Project | I-2, 16550-compatible UART with 16-byte FIFOs |
+| Target | Board-independent RTL core; AMD Vivado and XSim. The target part used for core-mode implementation is recorded in the status summary; no physical board-level signoff is claimed. |
+| AI assistance | AI assistance was used in drafting/review and technical discussion/debugging. The author is responsible for the submitted design and statements; see the repository README for the full statement. |
+# Reviewer summary — design decisions and implementation status
+## At a glance
+| Area | Current implementation / evidence |
+|---|---|
+| Architecture | Board-independent Verilog UART core with project-specific synchronous register strobe bus |
+| Register model | Ten 16550-style register entries at offsets 0–7, with DLAB banking |
+| Serial format | 8 data bits; no/even/odd parity; one stop bit |
+| FIFOs | Separate 16-byte RX and TX FIFOs; RX trigger levels 1, 4, 8 and 14 |
+| Interrupts | RLS, RDA and THRE sources; IIR priority/clearing; one `irq` output |
+| Loopback | Implemented; T15 simulation passed |
+| Functional verification | T11–T14 passed; T15 passed; T16 passed (10,000 bytes, 0 errors) |
+| FPGA implementation | Post-route core-mode run completed for `xc7z020clg400-1` |
+| Timing at 100 MHz | Setup WNS +2.250 ns; hold WHS +0.138 ns; zero reported `check_timing` issue counts |
+| Timing qualification | Core-mode/out-of-context result under current XDC assumptions; not board-level timing signoff |
+| Hardware validation | No physical-board validation claimed |
+## Implemented RTL
+| File | Responsibility |
+|---|---|
+| `rtl/uart16550_top.v` | Top-level integration and register-bus interface |
+| `rtl/uart_registers.v` | Register bank, DLAB decode, FIFO control/status and interrupt logic |
+| `rtl/uart_fifo.v` | FIFO storage and control |
+| `rtl/baud_generator.v` | Divisor-based 16x baud tick |
+| `rtl/uart_tx.v` | UART transmitter |
+| `rtl/uart_rx.v` | UART receiver and RX synchronisation |
 
-**Contents:** 0 Conventions and decisions · 1 Scope · 2 Architecture · 3 Register specification · 4 Register bus and timing · 5 Baud-rate generation · 6 Compatibility statement · 7 Verification traceability · 8 Source review and open items · Appendices A to C
+The current register interface uses `clk`, `rst`, `addr[2:0]`, `wdata[7:0]`, `rdata[7:0]`, `wr`, `rd`, `irq`, `rxd` and `txd`. It is a project-specific synchronous strobe bus, not an AXI interface.
+## Verification evidence
+| Test | Result |
+|---|---|
+| T11–T14 (`tb_uart_interrupts`) | PASS — RX trigger levels, FIFO reset, IIR priority and interrupt clearing |
+| T15 (`tb_uart_loopback`) | PASS — internal loopback |
+| T16 (`tb_uart_stress`) | PASS — 10,000 random bytes, random gaps, 0 errors |
+
+T16 was simulated with divisor 2 to reduce runtime. This is proposal P7 and is not mentor-ratified; it is a simulation configuration, not a hardware baud-rate result.
+## Timing evidence
+The post-route core-mode report records setup WNS **+2.250 ns**, setup TNS **0.000 ns**, hold WHS **+0.138 ns**, and hold THS **0.000 ns**. `check_timing` reported zero counts for the listed unconstrained/missing-delay checks. The report also carries a source-clock-delay warning: the core-mode boundary budgets assume an ideal clock. The result is therefore qualified as core-mode timing, not board-level timing signoff.
+
+Reports are under `results/timing/`, including `timing_status.txt`, `timing_summary_post_route.rpt`, `check_timing_post_route.rpt`, `worst_setup_paths.rpt` and `worst_hold_paths.rpt`.
 
 ---
-
 ## 0. Conventions and decisions
-
 ### 0.1 Authority order
-
 1. **PC16550D datasheet** (TI SNLS378C, June 1995, revised May 2015): authority for register semantics, reset values, bit meanings, side effects.
 2. **I-2 project description** (`I2-SSA_IITB_Winter_Projects_Description_and_Resources.pdf`): authority for scope, Level 1 / Level 2 split, the T01 to T16 test plan, acceptance criteria and the register-bus signal list.
-3. **SSA Student Handbook** and **WSS Week-0 document**: authority for process, repository layout, licensing and submission. Where they conflict with the I-2 description, the I-2 description is followed and the conflict is listed in Section 8.
-
+3. **SSA Student Handbook** and **WSS Week-0 document**: authority for process, repository layout, licensing and submission.
 ### 0.2 Classification key (used throughout)
-
 | Tag | Meaning |
 |---|---|
 | **DS** | Specified by the PC16550D datasheet |
 | **PROJ** | Required or delegated by the I-2 project description |
 | **IMPL** | Implementation choice: the sources are silent. *Not* claimed as standard 16550 behaviour. To be checked during RTL development. |
 | **DEV** | Deliberate deviation from the 16550 (listed in Section 6.3) |
-
 ### 0.3 Decision summary (provisional decisions are listed in Section 8.5)
-
 | Topic | Decision | Documented in |
 |---|---|---|
 | Receive error handling | Per-character PE/FE/BI flags in the RX FIFO, reported for the head entry; OE is one sticky latch; LSR[7] = any stored error. Details the datasheet leaves open are labelled IMPL. | 3.4, I4, I6, I10 |
@@ -42,11 +72,8 @@
 | Baud generator | Divisor-based, 100 MHz reference, no NCO | 5 |
 | T16 in simulation | Run at divisor 2 to keep simulation time practical | 5.4, U1, P7 |
 | No physical board | Fallback in the project description (post-implementation timing simulation of the same test) applies | 8.5, P1 |
-
 ---
-
 ## 1. Scope
-
 **Level 1 (mandatory baseline, PROJ).**
 - All ten register entries at the standard offsets with DLAB banking.
 - Separate 16-byte RX and TX FIFOs.
@@ -66,11 +93,8 @@
 **Out of scope (listed as deviations).** DMA mode select, modem control pins (RTS, CTS, DTR, DSR, RI, DCD), RS-232 line drivers.
 
 **Platform.** The core is board independent: one clock, one reset, the register bus, `rxd` and `txd`. Pin assignments, clock conditioning and reset polarity live in a board wrapper outside the core.
-
 ---
-
 ## 2. Architecture and parameters
-
 ```
                  +------------------------------ FPGA (AMD 7-series) ------------------------------+
                  |                                                                                  |
@@ -108,15 +132,10 @@ In simulation the **testbench plays the driver** on the register bus. On hardwar
 | FIFO depth | 16 (fixed) | PROJ / DS |
 
 **Core ports:** `clk`, `rst`, `addr[2:0]`, `wdata[7:0]`, `rdata[7:0]`, `wr`, `rd`, `irq`, `rxd`, `txd`. There are no modem pins and no chip select. Reset polarity and board reset conditioning live in a board wrapper outside the core.
-
 ---
-
 ## 3. Register specification (Deliverable A)
-
 Conventions: R = read-only, W = write-only, R/W = read/write, RO0 = reads 0, writes ignored. Bit 0 is the least significant bit and the first bit serialised.
-
 ### 3.1 Address map
-
 | Offset | DLAB | Register | Access | Reset (read after reset) | Class |
 |---|---|---|---|---|---|
 | 0 | 0 | RBR | R | 0x00 (datasheet: not reset) | DS / IMPL |
@@ -136,9 +155,7 @@ Notes:
 - The datasheet's address table (Table 2) lists the MODEM Control register with address bits "000"; this is a typographical error in the datasheet. Table 1 and the offset order place MCR at **offset 4**.
 - FCR cannot be read because offset 2 reads IIR. FCR's reset state is observed through IIR[7:6]=00 (Section 8, C3).
 - Offsets 2 to 7 are not affected by DLAB. DLAB=1 only re-maps offsets 0 and 1.
-
 ### 3.2 Register definitions
-
 **RBR: Receiver Buffer Register** (offset 0, DLAB=0, R)
 
 | Bits | Name | Reset | Description | Class |
@@ -260,13 +277,9 @@ Writes to LSR are ignored (D6). The datasheet reserves them for factory test.
 Outside loopback the modem inputs are tied inactive, so MSR[7:4] reads 0 (D1). The delta bits are cleared by an MSR read. No modem-status interrupt is generated (D1). Delta detection compares the *effective status* each clock, where effective status = loopback ? `{MCR3, MCR2, MCR0, MCR1}` : `0000`; toggling LOOP can therefore set deltas (IMPL, I7).
 
 **SCR: Scratch Register** (offset 7, R/W): 8 bits, no effect on operation. Reset 0x00 (PROJ-delegated, documented).
-
 ### 3.3 Loopback (MCR.LOOP = 1)
-
 (DS) The transmitter's serial output is looped into the receiver; `txd` is forced high (marking); `rxd` is disconnected; modem inputs are replaced by MCR[3:0] as in the MSR table. Transmit and receive interrupts remain fully functional (T15).
-
 ### 3.4 FIFOs and receive error model
-
 | Item | Specification | Class |
 |---|---|---|
 | Depth | 16 bytes each (RX and TX) | PROJ / DS |
@@ -295,9 +308,7 @@ Outside loopback the modem inputs are tied inactive, so MSR[7:4] reads 0 (D1). T
 | Read RBR (pop c1; head = c2) | 000 | 1 | 0 |
 | Read RBR (pop c2; head = c3) | FE | 1 | 1 |
 | Read LSR (returns FE; clears c3's flags) | 000 | 0 | 0 |
-
 ### 3.5 Interrupt behaviour
-
 `irq = (RLS_pend & IER[2]) | (RDA & IER[0]) | (THRE_pend & IER[1])`: one active-high output, a level derived from registered state.
 
 - **RDA** is level based: RX FIFO count >= effective trigger level. It needs no explicit clear.
@@ -325,9 +336,7 @@ Once cleared, `THRE_pend` does not reassert while THRE stays 1. It sets again on
 | 4 | 0xC1 (none) | - |
 
 **T14 mapping:** RLS clears on LSR read; RDA clears on an RBR read that drops the count below the trigger; THRE clears on an IIR read (if reported) or a THR write.
-
 ### 3.6 Side-effect matrix (each effect occurs exactly once, at the sampling edge)
-
 | Bus operation | Effect |
 |---|---|
 | Read RBR | Pop; new head flags visible in LSR[4:2]; DR and RDA updated |
@@ -341,9 +350,7 @@ Once cleared, `THRE_pend` does not reassert while THRE stays 1. It sets again on
 | Write DLL / DLM | Store; reload baud counter |
 | Write LCR, MCR, SCR | Store (MCR[3:0] and LOOP drive the MSR logic) |
 | Write LSR, MSR | Ignored (D6) |
-
 ### 3.7 Standard initialisation sequence (informative; T04)
-
 | Step | Bus write | Purpose |
 |---|---|---|
 | 1 | LCR <- 0x83 | DLAB=1, 8-bit |
@@ -353,13 +360,9 @@ Once cleared, `THRE_pend` does not reassert while THRE stays 1. It sets again on
 | 5 | IER <- 0x05 (RDA + RLS); 0x07 adds THRE | Enable interrupts |
 
 **Board echo state machine (informative):** after the sequence above, loop: read LSR; if DR=1, read RBR; wait until LSR.THRE=1; write THR. Each read follows the one-cycle read latency of Section 4.
-
 ---
-
 ## 4. Register bus and timing (Deliverable B)
-
 ### 4.1 Interface choice
-
 The I-2 project description specifies the processor-side interface as a **small synchronous bus**: a 3-bit address, 8-bit write data, 8-bit read data, a write strobe, a read strobe and one interrupt output (PROJ). It does not name AXI, APB or Wishbone.
 
 | Option | Assessment for this project |
@@ -370,9 +373,7 @@ The I-2 project description specifies the processor-side interface as a **small 
 | AXI4-Lite | Listed in the project as a *stretch* wrapper around this core. Not used in Level 1. |
 
 **This is a project-specific internal interface, not AXI, APB, Wishbone, or the 16550's native asynchronous bus (D7).** There is **no chip select** signal: `wr` and `rd` qualify the transaction. The core is selected by construction, since there is only one device on the bus.
-
 ### 4.2 Signals
-
 | Signal | Dir (core) | Width | Description |
 |---|---|---|---|
 | `clk` | in | 1 | System clock; every signal below is synchronous to its rising edge |
@@ -383,9 +384,7 @@ The I-2 project description specifies the processor-side interface as a **small 
 | `rd` | in | 1 | Read strobe |
 | `rdata` | out | 8 | Read data (registered) |
 | `irq` | out | 1 | Interrupt, active high; level derived from registered state |
-
 ### 4.3 Protocol rules
-
 | # | Rule | Class |
 |---|---|---|
 | R1 | Everything is sampled on the **rising edge of `clk`**. | IMPL |
@@ -400,13 +399,9 @@ The I-2 project description specifies the processor-side interface as a **small 
 | R10 | **Event ordering at one edge:** when an internal event (character received, FIFO drained, delta change) and a bus side effect coincide, a read returns the state before the edge; an internal "set" wins over a bus "clear" so that no event is lost; a FIFO push and pop at the same edge are both performed. | IMPL (I8) |
 | R11 | `irq` is derived from registered state. It changes in the cycle after the edge that changes that state, with no extra latency. | IMPL |
 | R12 | **Master capture rule:** for a read strobe in cycle *n*, `rdata` is valid in cycle *n*+1. A synchronous master registers it at the rising edge that ends cycle *n*+1 (E*n*+2); back-to-back reads present the next value at that same edge, so the capturing flop still sees the correct (old) value. | IMPL |
-
 ### 4.4 Timing conventions
-
 Cycle *n* is the interval between rising edges E*n* and E*n+1*. Signals are driven just after E*n* and sampled at E*n+1*. In the figures a hatched region means don't care, and a labelled box is a valid value. The first label of `rdata` ("prev") stands for whatever an earlier read left there.
-
 ### 4.5 Waveforms
-
 The following figures illustrate the synchronous register-bus transactions defined in Section 4. The diagrams cover write, read, back-to-back read, write-then-read, side-effecting reads of LSR and IIR, and reset behaviour. Tick *n* is the rising edge E*n*; cell *n* is the cycle E*n* to E*n*+1 (Section 4.4). Values such as 0x63 are examples chosen to make the bus-visible effects clear. Transitions are drawn slightly after the rising edge to represent clock-to-output delay.
 
 **Figure 4.1: Write, SCR <- 0x55.**
@@ -452,9 +447,7 @@ The first read returns the code reported before E2 (0xC2) and clears `THRE_pend`
 `rst` is high in cycles 0 and 1 and is sampled high at E1 and E2. The registers take their reset values at E1, `rdata` becomes 0x00 and `irq` is low (R9). The read in cycle 2 is sampled at E3, with `rst` low, and returns the LSR reset value 0x60.
 
 **Illegal case:** if `wr` and `rd` are both high in one cycle, the write is performed and the read is ignored (R7). The testbench never generates this; a protocol check flags it (B1).
-
 ### 4.6 Side-effect timing summary
-
 | Quantity | Value |
 |---|---|
 | Write: effect visible | In the cycle after the sampling edge |
@@ -463,9 +456,7 @@ The first read returns the code reported before E2 (0xC2) and clears `THRE_pend`
 | Throughput | One transaction per clock |
 | `irq` change | In the cycle after the edge that changes the pending state |
 | Master samples `rdata` | During the cycle after the sampling edge; a synchronous master registers it at the edge that ends that cycle (R12) |
-
 ### 4.7 Testbench and RTL conformance requirements
-
 The same protocol governs the testbench driver tasks, the RTL, and the board echo state machine.
 
 - **Driver tasks (`bus_write`, `bus_read`):** change `addr`, `wdata`, `wr` or `rd` with non-blocking assignments just after the rising edge (or after a small delay), assert the strobe for exactly one cycle, and deassert it after the sampling edge.
@@ -484,13 +475,9 @@ The same protocol governs the testbench driver tasks, the RTL, and the board ech
 | B6 | No state change occurs in idle cycles except from internal events |
 
 The WaveDrom sources of the diagrams are listed in Appendix B.
-
 ---
-
 ## 5. Baud-rate generation (Deliverable C)
-
 ### 5.1 Mechanism (DS)
-
 The 16550 baud generator divides its reference clock by a programmable 16-bit divisor and produces a **16x tick**: both transmitter and receiver run from it.
 
 ```
@@ -503,9 +490,7 @@ divisor   = {DLM[7:0], DLL[7:0]}           (16 bits; DLL = low byte, DLM = high 
 - A write to DLL or DLM reloads the baud counter (DS).
 
 **Reference clock (PROJ).** The project description fixes the baseline at **100 MHz**, used as the baud-generator reference with conventional divisor-based generation. `CLK_HZ` is a parameter so the design can be adapted if the eventual FPGA platform requires another clock. A phase-accumulator (NCO) tick generator, which could emulate a 14.7456 MHz reference for exact 921600 baud, is **an alternative design consideration only**; it is not implemented unless a clear technical reason appears.
-
 ### 5.2 Baud table at `CLK_HZ` = 100 MHz
-
 Divisors are rounded to the nearest integer. The tables between the markers below are generated by `scripts/baud_table.py` (Appendix A); `python scripts/baud_table.py --check spec/uart16550_week1_spec.md` confirms that they match the script output.
 
 <!-- BAUD_TABLE_BEGIN -->
@@ -546,33 +531,23 @@ These agree with the project description's table (54 -> 115741, +0.47%; 27 -> 23
 | 27 | 230400 baud | 0x1B | 0x00 | 4320 | 43,200,000 |
 | 7 | 921600 baud (stretch) | 0x07 | 0x00 | 1120 | 11,200,000 |
 | 2 | fast simulation divisor (smallest value in the datasheet programming text) | 0x02 | 0x00 | 320 | 3,200,000 |
-
 ### 5.3 Error tolerance (analysis, estimate)
-
 With a 16x tick and sampling at the middle of each bit, the sample point drifts by (error x bit-times from the start edge). The last sampled bit (stop bit) is 9.5 bit times from the start edge for 8N1 and 10.5 for 8E1/8O1. The last column of the table uses the worst case (10.5). A rough budget is that the drift must stay below half a bit minus about one 16x tick (about 6%), roughly 44% of a bit time, if the host is exact.
 
 - **115200 and 230400:** about 5% drift, well inside the budget. The host adapter's own error adds to this; record which USB-serial adapter was used (PROJ; moot if the hardware test is replaced by the fallback, P1).
 - **921600 (stretch):** about 33% drift is workable on paper but leaves little margin once the host adapter's error is included, so a clean result is not guaranteed. This is the "talking point" the project description asks to report.
-
 ### 5.4 Notes
-
 - Divisor 0 is reserved (no ticks, IMPL). Divisors 1 to 65535 are accepted, but the datasheet's programming text gives 2 as the smallest divisor (C5), so **divisor 1 is not used in any required test**.
 - The reset divisor is 54 (115200 baud at 100 MHz), parameter `DIV_RESET`.
 - **Simulation:** T05 to T15 use the real divisors. T16 (10,000 random bytes with random gaps, loopback) uses divisor 2 in simulation to keep run time practical (3.2 million clocks for 10,000 back-to-back 8N1 characters, against 86.4 million at divisor 54); see Section 8.4 (U1) and Section 8.5 (P7).
 - If `CLK_HZ` changes, rerun `python scripts/baud_table.py --update spec/uart16550_week1_spec.md`.
-
 ---
-
 ## 6. Compatibility statement (Deliverable D)
-
 ### 6.1 Statement (for the README and report)
-
 **Short form (README).** This core implements a *subset* of the TI PC16550D register model at Level 1: the ten registers at offsets 0 to 7 with DLAB banking and the datasheet reset values, 16-byte transmit and receive FIFOs with receive trigger levels 1, 4, 8 and 14, per-character parity, framing and break flags, receiver-line-status, received-data-available and transmitter-holding-register-empty interrupts in datasheet priority on one `irq` output, loopback, and the divisor-latch baud formula. Characters are 8 bits with one stop bit and no, even or odd parity. It is **not** fully 16550 compatible: word length, stop-bit, stick-parity and break bits of LCR are stored but inactive, there are no modem pins or modem-status interrupt, no character-timeout interrupt, no DMA mode and no separate 16450 mode, and the processor interface is a project-specific synchronous bus rather than the 16550 bus. Every deviation is listed in Section 6.3 and every implementation-defined choice in Section 6.4.
 
 **Full form.** This UART core follows the **PC16550D** register model (TI SNLS378C): the ten register entries at the standard offsets 0 to 7 with DLAB banking of offsets 0 and 1, the datasheet reset values for IER, IIR, FCR, LCR, MCR and LSR, 16-byte transmit and receive FIFOs with receive trigger levels 1, 4, 8 and 14, per-character parity/framing/break flags in the receive FIFO, the receiver-line-status, received-data-available and transmitter-holding-register-empty interrupts with datasheet priority and clearing rules on a single interrupt output, local loopback through MCR bit 4, and the divisor-latch baud formula. It is **partially** compatible: Level 1 implements 8-bit characters with one stop bit and none, even or odd parity only; LCR bits for word length, stop bits, stick parity and break are stored but have no effect (D3); there is no separate 16450 character mode (D8); there are no modem pins and no modem-status interrupt although MSR loopback mapping and delta bits are implemented (D1); DMA mode is ignored (D2); the character-timeout interrupt is not implemented (D5); the datasheet's THRE-interrupt delay is not implemented (D4); LSR and MSR writes are ignored (D6); the processor interface is a project-specific synchronous strobe bus (D7); receiver status timing is not cycle-accurate to the original (D9); and the baud generator uses the system clock as its reference (D10). Behaviour for which the datasheet is silent is listed as implementation-defined (I1 to I12) and is not claimed as standard 16550 behaviour. If a Level 2 extension is implemented, the corresponding deviation (D3, D5) is removed from the final statement and the extension is listed as implemented.
-
 ### 6.2 Compatibility classes
-
 | Class | Items |
 |---|---|
 | **Implemented per the datasheet** (open details are IMPL, Section 6.4) | Register offsets and DLAB banking; reset values (IER 0x00, IIR 0x01, FCR 0x00, LCR 0x00, MCR 0x00, LSR 0x60, MSR 0x00 with its upper nibble driven by loopback only, see D1); 16-byte FIFOs, trigger levels, FCR reset bits; per-character RX error flags and RXERR semantics; overrun behaviour in FIFO mode; RLS, RDA and THRE interrupts with IIR codes, priority and clear rules; parity generation/checking; loopback and the MSR loopback mapping and delta bits; divisor formula and DLL/DLM |
@@ -580,9 +555,7 @@ With a 16x tick and sampling at the middle of each bit, the sample point drifts 
 | **Optional (Level 2)** | 5 to 7 data bits; two stop bits (1.5 for 5-bit); character-timeout interrupt; soft processor with polled C driver. Further additions (not in the project's list): stick parity, transmit break, modem-status interrupt, faithful 16450 mode |
 | **Stretch** | 921600 baud; AXI-Lite wrapper |
 | **Not supported** | DMA mode select (FCR[3]); modem pins RTS, CTS, DTR, DSR, RI, DCD; RS-232 drivers; RXRDY/TXRDY pins; BAUDOUT, RCLK, XIN and XOUT pins |
-
 ### 6.3 Deliberate deviations (DEV)
-
 | ID | Deviation | Rationale |
 |---|---|---|
 | D1 | No modem pins. MCR[3:0] stored only. MSR[7:4] read 0 outside loopback. No modem-status interrupt; IER[3] stored with no effect; IIR is never 0000. MSR delta bits and loopback mapping are implemented. | Out of scope (PROJ). IER[3] stays readable so that a driver that writes it reads back the expected value. |
@@ -595,9 +568,7 @@ With a 16x tick and sampling at the middle of each bit, the sample point drifts 
 | D8 | FCR[0]=0 does not select a separate 16450 character mode. The 16-entry FIFO is always used; FCR[0] is stored, mirrored in IIR[7:6], clears the FIFOs on change, forces the effective trigger to 1 and RXERR to 0. In the 16450 mode the datasheet overwrites RBR on overrun; this core does not. | Not required by the project; avoids an unrequired second mode. |
 | D9 | The datasheet's receiver status/interrupt delays (3 RCLK cycles) are not reproduced; flags update on a synchronous-clock schedule. | Cycle-accurate analogue timing is not meaningful in an FPGA synchronous design. |
 | D10 | Baud generator is clocked from the system clock (`CLK_HZ`); the receiver uses the same 16x tick; no separate XIN/RCLK/BAUDOUT. | Single-clock FPGA design (PROJ: 100 MHz). |
-
 ### 6.4 Implementation-defined behaviour (IMPL: sources silent)
-
 | ID | Behaviour |
 |---|---|
 | I1 | RBR read when the RX FIFO is empty returns 0x00 with no side effect |
@@ -614,9 +585,7 @@ With a 16x tick and sampling at the middle of each bit, the sample point drifts 
 | I12 | `irq` is not gated by MCR.OUT2 |
 
 These are to be checked against the datasheet and, as a secondary reference only, the OpenCores `uart16550` core during RTL development. They are not claimed as standard 16550 behaviour.
-
 ### 6.5 Driver-compatibility notes (informative)
-
 The project's goal is that an existing 16550/8250 driver works unchanged. The following is the author's understanding of how a generic Linux 8250 driver probes a port. **It is not taken from the supplied sources**; it should be checked against the driver source before it is relied on, and it does not extend the claim made in Section 6.1.
 
 | Typical probe step | Supported by | Test |
@@ -626,11 +595,8 @@ The project's goal is that an existing 16550/8250 driver works unchanged. The fo
 | FIFO detection: write FCR[0] = 1, expect IIR[7:6] = 11 | IIR[7:6] = FCR[0] (Section 3.2) | T01, T04 |
 
 The `ns16550a` device-tree compatible string cited in the project description identifies the register model such a driver expects.
-
 ---
-
 ## 7. Verification traceability
-
 The test plan **T01 to T16 is unchanged** (I-2 project description). Supplementary checks S1 to S3 are additional, ungraded, and do not renumber anything.
 
 | Test | Checks | Spec section |
@@ -654,15 +620,10 @@ The test plan **T01 to T16 is unchanged** (I-2 project description). Supplementa
 | S1 | Multiple errored characters in the RX FIFO; head-of-FIFO flags and RXERR | 3.4 worked example |
 | S2 | MSR loopback mapping and delta bits (DCTS, DDSR, TERI, DDCD) | 3.2 (MSR) |
 | S3 | THRE edge cases: enable with THRE=1; IIR read clears; THR write clears; re-assert on drain; FCR[0] change | 3.5 |
-
 ---
-
 ---
-
 ## 8. Source review and open items
-
 ### 8.1 Cross-check against the PC16550D datasheet
-
 | Topic | Datasheet reference | Result |
 |---|---|---|
 | Register addresses and DLAB mapping | Table 2, Section 8.6.1 | Consistent. Table 2 typo for MCR noted; MCR is at offset 4. |
@@ -677,8 +638,8 @@ The test plan **T01 to T16 is unchanged** (I-2 project description). Supplementa
 | MSR and delta bits | 8.6.8 | Consistent; no interrupt generated (D1) |
 | Baud generator | 8.5.1 | Consistent; datasheet minimum divisor text is inconsistent (1 vs 2) |
 | FIFO interrupt modes | 8.4.1 | Consistent except the THRE delay (D4) and timeout (D5) |
-
 ### 8.2 Cross-check against the I-2 project description
+**Implementation status update (1 January 2027):** T11–T14 (`tb_uart_interrupts`), T15 (`tb_uart_loopback`) and T16 (`tb_uart_stress`) have recorded PASS results. T16 recorded 10,000 received bytes and 0 errors; its simulation used divisor 2 (proposal P7, not mentor-ratified). A post-route core-mode implementation was also completed at 100 MHz for `xc7z020clg400-1`; recorded setup WNS is +2.250 ns and hold WHS is +0.138 ns, with zero reported `check_timing` issue counts. The report's source-clock-delay warning means this is not board-level timing signoff. See the repository README and `results/timing/` reports for qualifications and evidence.
 
 | Requirement | Result |
 |---|---|
@@ -696,48 +657,8 @@ The test plan **T01 to T16 is unchanged** (I-2 project description). Supplementa
 | Timing, hardware loopback, ILA match, rebuild Tcl | Later project stages; hardware criteria use the fallback (Section 8.5, P1) |
 | OpenTitan UART comparison | Report deliverable, later |
 
-### 8.3 Contradictions and ambiguities found in the source documents
-
-| ID | Finding | Handling |
-|---|---|---|
-| C1 | **Hardware baud rates differ.** The Student Handbook's acceptance table gives 115200 and **921600**; the Week-0 document says "two baud rates"; the I-2 description gives 115200 and **230400** with 921600 as stretch. | I-2 description followed (P8). 921600 is still tabulated (Section 5). |
-| C2 | **Process differences.** Report length: Handbook two pages or fewer, I-2 description a three-page outline. Review points: Handbook one check-in at the end of Week 2; I-2 description and Week-0 document end of Week 1 and Week 3. | Three-page report provisionally (P2); schedule as in the I-2 description. |
-| C3 | **"FCR reads the datasheet value"** in the acceptance criteria, but FCR is write-only (offset 2 reads IIR). | FCR reset observed through IIR[7:6]=00 (T01). |
-| C4 | **"Every register has a read/write test"** while some registers are read-only (RBR, IIR, LSR, MSR) or write-only (THR, FCR). | Interpreted as: a write test for write-only registers (THR observed via loopback, FCR via IIR[7:6] and FIFO behaviour), a read test for read-only registers, and read/write for the rest. |
-| C5 | **Datasheet inconsistencies:** minimum divisor 1 (features list, timing table) vs 2 (programming text, Section 8.5.1); Table 2 lists MCR at address bits 000, which is a typographical error. | Divisors 1 to 65535 accepted; divisor 1 not used in any required test; MCR at offset 4. |
-| C6 | **Cosmetic:** the Handbook's tool table mentions "T-2" and "T-5" and "six of the ten projects" (a longer catalogue); the Week-0 example repository name uses `i5`; the two documents name the programme slightly differently ("Semiconductor Student Alliance" / "Students Semiconductor Alliance"). | No effect. Repository name: `ssa-iitb-winter26-i2-uart16550`. |
-| C7 | **The Handbook's I-2 page is an abridged version.** Its acceptance table has "corner cases: at least 5 pass" and no T01 to T16 test plan, no register-bus section, no baud table, no schedule and no marking scheme. Its difficulty is "Low", the I-2 description says "low to medium". | The I-2 description is followed (T01 to T16). The five corner cases (back-to-back, overrun, framing, parity, break) are covered by T07 to T10. |
-| C8 | **Hardware repeat of T09 to T11.** The I-2 test plan says T09 to T11 are repeated on hardware, but the hardware procedure is an echo test driven by a polled state machine; receive-trigger interrupts (T11) are not observable that way except on the `irq` pin or in the ILA. | T09 and T10 map to the 10,000-byte echo test; T11 on hardware is limited to `irq` behaviour in the ILA if hardware is available (P1). |
-
-### 8.4 Unresolved technical issues (not blocking the specification)
-
-| ID | Issue | Plan |
-|---|---|---|
-| U1 | **T16 run time.** At divisor 54, one 8N1 character is 8640 clocks, so 10,000 characters is about 86.4 million clocks plus gaps: slow in xsim. At divisor 2 (the smallest value in the datasheet's programming text) it is 320 clocks per character (3.2 million clocks). Divisor 1 is avoided because the datasheet is inconsistent about it (C5). | Run T16 at divisor 2 in simulation (the logic being tested is baud independent) and T05 to T15 at the real divisors; state this in the report (P7). |
-| U2 | **Post-implementation timing simulation (hardware fallback)** needs a chosen device, a top-level wrapper and XDC constraints. | Device selection during the implementation stage (P6). |
-| U3 | **921600 margin** is thin (about 33% drift on paper). | Stretch goal; report as a talking point. |
-| U4 | **Day-0 hardware tasks** (blink-LED on a board, serial port from Python) cannot be completed without a board. | Tool installation and simulation flow are checked instead; the board-dependent steps are recorded as not applicable (P1). |
-| U5 | **IMPL choices** (I1 to I12) need checking during RTL development against the datasheet and, as a secondary reference, OpenCores. | RTL and verification stages. |
-
-### 8.5 Provisional decisions
-
-These are decisions the sources do not settle. Each is recorded so that it can be revisited without hunting through the document.
-
-| ID | Provisional decision | Revisit if |
-|---|---|---|
-| P1 | **No physical board.** The hardware acceptance criteria are replaced by post-implementation timing simulation of the same test, as the project description's fallback allows. The report states this. | A board becomes available. |
-| P2 | **Report length:** three pages (I-2 description) rather than the Handbook's two. | The two-page limit is enforced. |
-| P3 | **Character (16450) mode:** no separate mode; documented as D8. | A faithful 16450 mode is required. |
-| P4 | **MSR:** loopback mapping and delta bits implemented, no modem-status interrupt, IER[3] stored only (D1). | Modem-status interrupt is added. |
-| P5 | **Implementation-defined choices I1 to I12** as listed in Section 6.4; the datasheet is the first reference and OpenCores a secondary one. | RTL development shows a choice to be impractical. |
-| P6 | **FPGA device:** an Artix-7 / Zynq-7000 class 7-series device, chosen for board-less implementation and timing results. The core itself is device independent. | A target board is chosen. |
-| P7 | **T16 in simulation at divisor 2** instead of 54 (run time, U1). | Simulation time becomes acceptable at divisor 54. |
-| P8 | **Hardware baud rates:** 115200 and 230400 required, 921600 stretch (C1). | The project requirements change. |
-
 ---
-
 ## Appendix A: Baud-table generator (reproducible)
-
 `scripts/baud_table.py` (Apache-2.0) uses exact rational arithmetic and rounds the divisor to the nearest integer (halves up).
 
 | Command | Purpose |
@@ -748,9 +669,7 @@ These are decisions the sources do not settle. Each is recorded so that it can b
 | `python scripts/baud_table.py --check spec/uart16550_week1_spec.md` | Verify that the tables in this file equal the script output |
 | `python scripts/baud_table.py --update spec/uart16550_week1_spec.md` | Rewrite the marked tables in this file from the script |
 | `python scripts/baud_table.py --selftest` | Assert the divisors, actual baud rates and errors printed in the I-2 project description, and recompute every row with plain floats |
-
 ## Appendix B: WaveDrom sources and validation
-
 | Source (`spec/waveforms/`) | Figure |
 |---|---|
 | `bus_write.json` | 4.1 |
@@ -761,16 +680,5 @@ These are decisions the sources do not settle. Each is recorded so that it can b
 | `bus_sideeffect_iir.json` | 4.6 |
 | `bus_reset.json` | 4.7 |
 
-Render with `wavedrom-cli -i bus_write.json -s bus_write.svg` (or paste a JSON file into the WaveDrom editor). The SVG files in this repository were produced with `wavedrom-cli`; the PNG files were produced from the SVG files with CairoSVG.
-
 `python scripts/validate_waveforms.py spec/waveforms` checks every diagram. It is not RTL. It expands each wave string cell by cell and checks (a) that `wr` and `rd` are never high together, that `addr` and `wdata` are valid during a strobe and don't-care when idle, that `rdata` changes only in the cell after a read strobe (or reset), and that state rows and `irq` change only in the cell after a transaction or reset; and (b) that the drawn `rdata`, register state, FIFO head, DR, OE, `RLS_pend`, `THRE_pend` and `irq` equal what a small model of Sections 3.4 to 3.6 and 4.3 predicts from the strobes, addresses and data drawn in the same diagram. `--selftest` additionally feeds the validator ten deliberately broken diagrams (a write taking effect one cycle early, a wrong read value, read data one cycle late, `irq` falling late, overlapping `wr`/`rd`, DR falling early, `addr` held while idle, a wrong second IIR read, OE not cleared by an LSR read, a wrong reset value) and requires all ten to be rejected.
 
-## Appendix C: Revision history
-
-| Version | Date | Change |
-|---|---|---|
-| 1.0 | 2026-12-12 | Week 1 specification: register map, register bus and waveforms, baud table, compatibility statement. Audited against the PC16550D datasheet (SNLS378C) and the I-2 project description. |
-
----
-
-*End of specification. Specification text and figures: CC BY 4.0.*

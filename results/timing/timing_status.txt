@@ -1,0 +1,28 @@
+=============== UART timing summary (from this Vivado run) ===============
+  design        : checkpoint_post_route
+  part          : xc7z020clg400-1
+  mode          : core
+  clock         : sys_clk, 10.000 ns (100 MHz)
+  setup WNS (ns): 2.250
+  setup TNS (ns): 0.000
+  hold  WHS (ns): 0.138
+  hold  THS (ns): 0.000
+  tool verdict  : met
+  worst setup path clock delay: source 0.973 ns, destination 0.000 ns
+  check_timing counts (all must be 0):
+    no_clock                           0
+    constant_clock                     0
+    pulse_width_clock                  0
+    unconstrained_internal_endpoints   0
+    no_input_delay                     0
+    no_output_delay                    0
+    multiple_clock                     0
+    generated_clocks                   0
+    loops                              0
+    partial_input_delay                0
+    partial_output_delay               0
+    latch_loops                        0
+  WARNING: source clock delay 0.973 ns in core mode; the boundary budgets assume an ideal clock (see XDC header, HD.CLK_SRC note).
+  reports in    : /home/sanvi_majare/semix-wss-2026/I2_UART/results/timing/core
+  RESULT        : PASS (WNS>=0, WHS>=0, check_timing clean)
+===========================================================================

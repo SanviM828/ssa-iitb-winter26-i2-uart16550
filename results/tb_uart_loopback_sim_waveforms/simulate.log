@@ -1,0 +1,4 @@
+Time resolution is 1 ps
+INFO: 25 hostile frames were sent on rxd during loopback and none was received
+TB_RESULT: PASS tb_uart_loopback (T15)
+$finish called at time : 3194766 ns : File "/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.srcs/sim_1/imports/tb/tb_uart_loopback.sv" Line 300

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_uart_loopback_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_uart_loopback" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="3,194.766001 us"></ZoomEndTime>
+      <Cursor1Time time="3,194.011363 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="155"></NameColumnWidth>
+      <ValueColumnWidth column_width="127"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="24" />
+   <wvobject type="logic" fp_name="/tb_uart_loopback/clk">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_loopback/rst">
+      <obj_property name="ElementShortName">rst</obj_property>
+      <obj_property name="ObjectShortName">rst</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/addr">
+      <obj_property name="ElementShortName">addr[2:0]</obj_property>
+      <obj_property name="ObjectShortName">addr[2:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/wdata">
+      <obj_property name="ElementShortName">wdata[7:0]</obj_property>
+      <obj_property name="ObjectShortName">wdata[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_loopback/wr">
+      <obj_property name="ElementShortName">wr</obj_property>
+      <obj_property name="ObjectShortName">wr</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_loopback/rd">
+      <obj_property name="ElementShortName">rd</obj_property>
+      <obj_property name="ObjectShortName">rd</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_loopback/rxd">
+      <obj_property name="ElementShortName">rxd</obj_property>
+      <obj_property name="ObjectShortName">rxd</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/rdata">
+      <obj_property name="ElementShortName">rdata[7:0]</obj_property>
+      <obj_property name="ObjectShortName">rdata[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_loopback/irq">
+      <obj_property name="ElementShortName">irq</obj_property>
+      <obj_property name="ObjectShortName">irq</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_loopback/txd">
+      <obj_property name="ElementShortName">txd</obj_property>
+      <obj_property name="ObjectShortName">txd</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_loopback/loop_on">
+      <obj_property name="ElementShortName">loop_on</obj_property>
+      <obj_property name="ObjectShortName">loop_on</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/txd_violations">
+      <obj_property name="ElementShortName">txd_violations[31:0]</obj_property>
+      <obj_property name="ObjectShortName">txd_violations[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/tx_seen">
+      <obj_property name="ElementShortName">tx_seen[0:63][7:0]</obj_property>
+      <obj_property name="ObjectShortName">tx_seen[0:63][7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/tx_n">
+      <obj_property name="ElementShortName">tx_n[31:0]</obj_property>
+      <obj_property name="ObjectShortName">tx_n[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/tx_bad">
+      <obj_property name="ElementShortName">tx_bad[31:0]</obj_property>
+      <obj_property name="ObjectShortName">tx_bad[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_loopback/noise_en">
+      <obj_property name="ElementShortName">noise_en</obj_property>
+      <obj_property name="ObjectShortName">noise_en</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb_uart_loopback/noise_busy">
+      <obj_property name="ElementShortName">noise_busy</obj_property>
+      <obj_property name="ObjectShortName">noise_busy</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/noise_frames">
+      <obj_property name="ElementShortName">noise_frames[31:0]</obj_property>
+      <obj_property name="ObjectShortName">noise_frames[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/v">
+      <obj_property name="ElementShortName">v[7:0]</obj_property>
+      <obj_property name="ObjectShortName">v[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/got">
+      <obj_property name="ElementShortName">got[7:0]</obj_property>
+      <obj_property name="ObjectShortName">got[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/seq">
+      <obj_property name="ElementShortName">seq[0:15][7:0]</obj_property>
+      <obj_property name="ObjectShortName">seq[0:15][7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/base">
+      <obj_property name="ElementShortName">base[31:0]</obj_property>
+      <obj_property name="ObjectShortName">base[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/DIV">
+      <obj_property name="ElementShortName">DIV[31:0]</obj_property>
+      <obj_property name="ObjectShortName">DIV[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb_uart_loopback/BIT">
+      <obj_property name="ElementShortName">BIT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">BIT[31:0]</obj_property>
+   </wvobject>
+</wave_config>

@@ -1,0 +1,15 @@
+Time resolution is 1 ps
+[T16] start: N=10000, divisor=2, seeds c0ffee01 / 1badb002
+[T16] 1000 / 10000 bytes received, 0 errors, 320006 cycles
+[T16] 2000 / 10000 bytes received, 0 errors, 640006 cycles
+[T16] 3000 / 10000 bytes received, 0 errors, 960007 cycles
+[T16] 4000 / 10000 bytes received, 0 errors, 1280007 cycles
+[T16] 5000 / 10000 bytes received, 0 errors, 1600006 cycles
+[T16] 6000 / 10000 bytes received, 0 errors, 1920007 cycles
+[T16] 7000 / 10000 bytes received, 0 errors, 2240006 cycles
+[T16] 8000 / 10000 bytes received, 0 errors, 2560006 cycles
+[T16] 9000 / 10000 bytes received, 0 errors, 2880006 cycles
+[T16] 10000 / 10000 bytes received, 0 errors, 3200007 cycles
+[T16] finished: 10000 sent, 10000 received, max in flight 16, 605 lazy-reader pauses, 3201290 cycles
+TB_RESULT: PASS T16 — 10000 bytes, 0 errors
+$finish called at time : 32012896 ns : File "/home/sanvi_majare/semix-wss-2026/I2_UART/I2_UART_vivado_project/I2_UART_vivado_project.srcs/sim_1/imports/tb/tb_uart_stress.sv" Line 221

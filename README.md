@@ -92,7 +92,7 @@ Functional simulation was performed using XSim. The testbenches are self-checkin
 | `tb_uart_loopback` | T15 | Internal loopback operation | **PASS** |
 | `tb_uart_stress` | T16 | 10,000 random bytes with random gaps; 10,000 received and 0 errors | **PASS** |
 
-**T16 configuration note:** The recorded simulation used divisor 2 to reduce simulation time. This is proposal P7 in the specification and has not been ratified by the mentors. The simulation result must not be represented as a physical baud-rate test at 115200, 230400 or 921600 baud.
+**T16 configuration note:** The recorded simulation used divisor 2 to reduce simulation time. The simulation result must not be represented as a physical baud-rate test at 115200, 230400 or 921600 baud.
 
 Additional testbenches cover the baud generator, FIFO, register block, receiver and transmitter. Their saved waveform configurations and available logs are retained under `results/`. A test should be claimed as passing only when its own log contains the corresponding `TB_RESULT: PASS` line.
 

@@ -639,7 +639,7 @@ The test plan **T01 to T16 is unchanged** (I-2 project description). Supplementa
 | Baud generator | 8.5.1 | Consistent; datasheet minimum divisor text is inconsistent (1 vs 2) |
 | FIFO interrupt modes | 8.4.1 | Consistent except the THRE delay (D4) and timeout (D5) |
 ### 8.2 Cross-check against the I-2 project description
-**Implementation status update (1 January 2027):** T11–T14 (`tb_uart_interrupts`), T15 (`tb_uart_loopback`) and T16 (`tb_uart_stress`) have recorded PASS results. T16 recorded 10,000 received bytes and 0 errors; its simulation used divisor 2 (proposal P7, not mentor-ratified). A post-route core-mode implementation was also completed at 100 MHz for `xc7z020clg400-1`; recorded setup WNS is +2.250 ns and hold WHS is +0.138 ns, with zero reported `check_timing` issue counts. The report's source-clock-delay warning means this is not board-level timing signoff. See the repository README and `results/timing/` reports for qualifications and evidence.
+**Implementation status update (1 January 2027):** T11–T14 (`tb_uart_interrupts`), T15 (`tb_uart_loopback`) and T16 (`tb_uart_stress`) have recorded PASS results. T16 recorded 10,000 received bytes and 0 errors; its simulation used divisor 2. A post-route core-mode implementation was also completed at 100 MHz for `xc7z020clg400-1`; recorded setup WNS is +2.250 ns and hold WHS is +0.138 ns, with zero reported `check_timing` issue counts. The report's source-clock-delay warning means this is not board-level timing signoff. See the repository README and `results/timing/` reports for qualifications and evidence.
 
 | Requirement | Result |
 |---|---|

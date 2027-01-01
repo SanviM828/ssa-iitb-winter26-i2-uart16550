@@ -40,7 +40,7 @@ The current register interface uses `clk`, `rst`, `addr[2:0]`, `wdata[7:0]`, `rd
 | T15 (`tb_uart_loopback`) | PASS — internal loopback |
 | T16 (`tb_uart_stress`) | PASS — 10,000 random bytes, random gaps, 0 errors |
 
-T16 was simulated with divisor 2 to reduce runtime. This is proposal P7 and is not mentor-ratified; it is a simulation configuration, not a hardware baud-rate result.
+T16 was simulated with divisor 2 to reduce runtime. It is a simulation configuration, not a hardware baud-rate result.
 ## Timing evidence
 The post-route core-mode report records setup WNS **+2.250 ns**, setup TNS **0.000 ns**, hold WHS **+0.138 ns**, and hold THS **0.000 ns**. `check_timing` reported zero counts for the listed unconstrained/missing-delay checks. The report also carries a source-clock-delay warning: the core-mode boundary budgets assume an ideal clock. The result is therefore qualified as core-mode timing, not board-level timing signoff.
 

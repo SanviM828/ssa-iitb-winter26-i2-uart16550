@@ -15,8 +15,6 @@ A modular Verilog UART IP core based on the TI PC16550D register model, with ind
 | Timing qualification | Core-mode/out-of-context result under the current XDC assumptions; **not board-level timing signoff** |
 | Hardware validation | Not yet demonstrated on a physical FPGA board |
 
-> **Requirements and open decisions:** The handbook and I-2 project description remain authoritative. The P1–P8 items in the detailed specification are project-team proposals only; mentors have noted them but have not ratified them. Do not treat them as approved changes to the requirements.
-
 ## Implemented functionality
 
 - 16550-style register map with DLAB banking (RBR/THR, DLL/DLM, IER, IIR/FCR, LCR, MCR, LSR, MSR and SCR).
